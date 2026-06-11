@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RealFacts4Ever — Educational Content Creator</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green:#1D9E75;
+  --green-light:#E1F5EE;
+  --green-dark:#085041;
+  --text:#1a1a1a;
+  --text-sec:#6b7280;
+  --border:#e5e7eb;
+  --bg:#ffffff;
+  --bg2:#f9fafb;
+  --radius:10px;
+  --radius-lg:14px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);}
+a{text-decoration:none;color:inherit;}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.875rem 2rem;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:100;}
+.nav-logo{font-size:18px;font-weight:600;letter-spacing:-.3px;}
+.nav-logo span{color:var(--green);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-size:14px;color:var(--text-sec);}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO */
+.hero{padding:4rem 2rem;text-align:center;background:var(--bg2);border-bottom:1px solid var(--border);}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);color:#0F6E56;font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:1rem;}
+.hero h1{font-size:34px;font-weight:600;line-height:1.3;margin-bottom:.75rem;}
+.hero h1 em{color:var(--green);font-style:normal;}
+.hero p{font-size:16px;color:var(--text-sec);max-width:480px;margin:0 auto 2rem;line-height:1.75;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-g{background:var(--green);color:#fff;border:none;padding:10px 24px;border-radius:var(--radius);font-size:14px;cursor:pointer;font-weight:500;}
+.btn-g:hover{background:#178a64;}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--border);padding:10px 24px;border-radius:var(--radius);font-size:14px;cursor:pointer;}
+.btn-o:hover{background:var(--bg2);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:1.75rem 2rem;border-bottom:1px solid var(--border);}
+.stat{background:var(--bg2);border-radius:var(--radius);padding:1rem;text-align:center;}
+.stat .n{font-size:22px;font-weight:600;color:var(--green);}
+.stat .l{font-size:12px;color:var(--text-sec);margin-top:4px;}
+
+/* SECTIONS */
+.sec{padding:2.25rem 2rem;border-bottom:1px solid var(--border);}
+.sec-title{font-size:17px;font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.sec-title i{color:var(--green);}
+
+/* VIDEOS */
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
+.vid-card{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;}
+.vid-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.vid-thumb{background:var(--bg2);height:96px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--green);border-bottom:1px solid var(--border);}
+.vid-info{padding:.625rem .875rem;}
+.vid-info .vtitle{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:4px;}
+.vid-info .vmeta{font-size:11px;color:var(--text-sec);}
+
+/* FACT OF THE DAY */
+.fact-box{background:var(--bg2);border-radius:var(--radius-lg);padding:1.75rem;border:1px solid var(--border);text-align:center;}
+.fact-label{display:inline-block;background:var(--green-light);color:#0F6E56;font-size:12px;padding:4px 12px;border-radius:20px;margin-bottom:.875rem;}
+.fact-text{font-size:17px;line-height:1.75;font-weight:500;margin-bottom:.5rem;}
+.fact-cat{font-size:13px;color:var(--text-sec);}
+
+/* TOPICS */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+.topic{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.625rem .875rem;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;}
+.topic i{color:var(--green);font-size:17px;}
+
+/* QUIZ */
+.quiz-area{background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.5rem;}
+.quiz-score{font-size:13px;color:var(--text-sec);margin-bottom:.75rem;}
+.quiz-q{font-size:16px;font-weight:500;margin-bottom:1rem;line-height:1.5;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.75rem;}
+.qopt{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:.625rem .875rem;font-size:13px;cursor:pointer;text-align:left;font-family:inherit;}
+.qopt:hover{background:var(--bg2);}
+.qopt.correct{background:var(--green-light);border-color:var(--green);color:var(--green-dark);}
+.qopt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D;}
+.quiz-result{font-size:13px;color:var(--text-sec);min-height:20px;}
+
+/* BLOG */
+.blogs{display:flex;flex-direction:column;gap:10px;}
+.blog-item{display:flex;gap:14px;padding:1rem;border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;}
+.blog-item:hover{background:var(--bg2);}
+.blog-icon{width:46px;height:46px;background:var(--green-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--green);flex-shrink:0;}
+.btitle{font-size:14px;font-weight:600;margin-bottom:4px;}
+.bdesc{font-size:12px;color:var(--text-sec);line-height:1.5;}
+.bmeta{font-size:11px;color:var(--text-sec);margin-top:5px;}
+
+/* TESTIMONIALS */
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.tcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;}
+.stars{color:#BA7517;font-size:14px;margin-bottom:.5rem;}
+.ttext{font-size:13px;color:var(--text-sec);line-height:1.6;margin-bottom:.625rem;}
+.tname{font-size:12px;font-weight:600;}
+
+/* COLLAB */
+.collab-box{background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;}
+.collab-icon{font-size:30px;color:var(--green);flex-shrink:0;}
+.collab-content h3{font-size:15px;font-weight:600;margin-bottom:.5rem;}
+.collab-content p{font-size:13px;color:var(--text-sec);line-height:1.6;margin-bottom:1rem;}
+.collab-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:11px;background:var(--green-light);color:var(--green-dark);padding:4px 10px;border-radius:20px;}
+
+/* NEWSLETTER */
+.newsletter{background:var(--bg2);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.75rem;text-align:center;}
+.newsletter h3{font-size:17px;font-weight:600;margin-bottom:.5rem;}
+.newsletter p{font-size:14px;color:var(--text-sec);margin-bottom:1.25rem;}
+.nl-form{display:flex;gap:8px;max-width:380px;margin:0 auto;}
+.nl-form input{flex:1;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:inherit;}
+.nl-form button{background:var(--green);color:#fff;border:none;padding:9px 18px;border-radius:var(--radius);font-size:13px;cursor:pointer;white-space:nowrap;}
+.nl-success{display:none;color:#0F6E56;font-size:13px;margin-top:.75rem;}
+
+/* CONTACT */
+.contact-form{display:flex;flex-direction:column;gap:10px;max-width:480px;}
+.contact-form input,.contact-form textarea{padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:inherit;}
+.contact-form textarea{resize:vertical;min-height:90px;}
+.contact-form button{background:var(--green);color:#fff;border:none;padding:10px 22px;border-radius:var(--radius);font-size:13px;cursor:pointer;font-weight:500;align-self:flex-start;}
+.c-success{display:none;color:#0F6E56;font-size:13px;}
+
+/* SOCIAL */
+.social-links{display:flex;flex-direction:column;gap:10px;}
+.soc{display:flex;align-items:center;gap:12px;padding:.875rem 1rem;border:1px solid var(--border);border-radius:var(--radius-lg);}
+.soc:hover{background:var(--bg2);}
+.soc-ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.yt{background:#FCEBEB;color:#A32D2D;}
+.ig{background:#FBEAF0;color:#993556;}
+.fb{background:#E6F1FB;color:#185FA5;}
+.sname{font-size:14px;font-weight:600;}
+.shandle{font-size:12px;color:var(--text-sec);}
+.soc-arr{margin-left:auto;color:var(--text-sec);}
+
+/* ABOUT */
+.about-row{display:flex;gap:1rem;align-items:flex-start;}
+.av{width:58px;height:58px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--green);flex-shrink:0;}
+.ab-name{font-size:16px;font-weight:600;margin-bottom:6px;}
+.ab-bio{font-size:14px;color:var(--text-sec);line-height:1.75;}
+
+/* FOOTER */
+footer{padding:1.5rem 2rem;text-align:center;font-size:13px;color:var(--text-sec);border-top:1px solid var(--border);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .hero h1{font-size:26px;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+  .quiz-opts{grid-template-columns:1fr;}
+  .nl-form{flex-direction:column;}
+  .collab-box{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Real<span>Facts</span>4Ever</div>
+  <div class="nav-links">
+    <a href="#videos">Videos</a>
+    <a href="#facts">Facts</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-sparkles"></i> Educational Content Creator</div>
+  <h1>Facts jo <em>Sochne par</em><br>Majboor Karen</h1>
+  <p>Science, history, geography aur technology ke baare mein interesting facts — entertaining aur educational content har roz.</p>
+  <div class="hero-btns">
+    <a href="https://www.youtube.com/@real__facts4ever" target="_blank" class="btn-g"><i class="ti ti-player-play"></i> Videos Dekho</a>
+    <a href="#newsletter" class="btn-o">Subscribe Karo</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">50K+</div><div class="l">Followers</div></div>
+  <div class="stat"><div class="n">200+</div><div class="l">Videos</div></div>
+  <div class="stat"><div class="n">3</div><div class="l">Platforms</div></div>
+</div>
+
+<div class="sec" id="videos">
+  <div class="sec-title"><i class="ti ti-player-play"></i> Latest Videos</div>
+  <div class="videos-grid">
+    <div class="vid-card">
+      <div class="vid-thumb"><i class="ti ti-atom"></i></div>
+      <div class="vid-info"><div class="vtitle">Kya Waqt Mein Safar Mumkin Hai?</div><div class="vmeta">1.2M views · 3 din pehle</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><i class="ti ti-world"></i></div>
+      <div class="vid-info"><div class="vtitle">Duniya ka Sabse Gehri Jagah</div><div class="vmeta">890K views · 1 hafta pehle</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><i class="ti ti-brain"></i></div>
+      <div class="vid-info"><div class="vtitle">Insaani Dimag Ki Taakat</div><div class="vmeta">650K views · 2 hafte pehle</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="facts">
+  <div class="sec-title"><i class="ti ti-bulb"></i> Aaj ka Fact</div>
+  <div class="fact-box">
+    <div class="fact-label">Daily Fact</div>
+    <div class="fact-text" id="fact-text">Octopus ke teen dil hote hain — do gill ke liye aur ek poore body ke liye blood pump karta hai.</div>
+    <div class="fact-cat" id="fact-cat">Category: Science</div>
+    <br/>
+    <button class="btn-o" onclick="nextFact()"><i class="ti ti-refresh"></i> Naya Fact Dekho</button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-category"></i> Main Topics</div>
+  <div class="topics">
+    <div class="topic"><i class="ti ti-atom"></i> Science</div>
+    <div class="topic"><i class="ti ti-history"></i> History</div>
+    <div class="topic"><i class="ti ti-world"></i> Geography</div>
+    <div class="topic"><i class="ti ti-cpu"></i> Technology</div>
+    <div class="topic"><i class="ti ti-book"></i> Education</div>
+    <div class="topic"><i class="ti ti-dna"></i> Biology</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-help"></i> Facts Quiz</div>
+  <div class="quiz-area">
+    <div class="quiz-score" id="quiz-score">Score: 0 / 0</div>
+    <div class="quiz-q" id="quiz-q">Loading...</div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div class="quiz-result" id="quiz-result"></div>
+  </div>
+</div>
+
+<div class="sec" id="blog">
+  <div class="sec-title"><i class="ti ti-article"></i> Blog / Articles</div>
+  <div class="blogs">
+    <div class="blog-item">
+      <div class="blog-icon"><i class="ti ti-rocket"></i></div>
+      <div>
+        <div class="btitle">Space mein insaan ka future kya hai?</div>
+        <div class="bdesc">Mars colony se lekar wormhole tak — science kya kehti hai hamare baare mein.</div>
+        <div class="bmeta"><i class="ti ti-calendar"></i> 5 June 2026 · 4 min read</div>
+      </div>
+    </div>
+    <div class="blog-item">
+      <div class="blog-icon"><i class="ti ti-dna"></i></div>
+      <div>
+        <div class="btitle">DNA editing se kya badal sakta hai?</div>
+        <div class="bdesc">CRISPR technology aur uski taakat — aam bhasha mein samjhaya.</div>
+        <div class="bmeta"><i class="ti ti-calendar"></i> 1 June 2026 · 5 min read</div>
+      </div>
+    </div>
+    <div class="blog-item">
+      <div class="blog-icon"><i class="ti ti-history"></i></div>
+      <div>
+        <div class="btitle">10 aise raaz jo history ne chupaaye</div>
+        <div class="bdesc">Duniya ke kuch ajeeb aur mysterious historical facts jo aapko hairaan kar denge.</div>
+        <div class="bmeta"><i class="ti ti-calendar"></i> 27 May 2026 · 6 min read</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-star"></i> Fans ke Reviews</div>
+  <div class="testimonials">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <div class="ttext">"Bahut hi informative content hai. Har video mein kuch naya sikhne ko milta hai!"</div>
+      <div class="tname">— Rahul S., Delhi</div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <div class="ttext">"Inka presentation style bahut unique hai. Science ko itna easy nahi dekha tha pehle."</div>
+      <div class="tname">— Priya M., Mumbai</div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <div class="ttext">"Daily ek video dekhna meri habit ban gayi hai. Must follow channel!"</div>
+      <div class="tname">— Amit K., Jaipur</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-briefcase"></i> Brand Collaborations</div>
+  <div class="collab-box">
+    <i class="ti ti-briefcase collab-icon"></i>
+    <div class="collab-content">
+      <h3>Brands ke saath kaam karte hain</h3>
+      <p>50K+ engaged audience ke saath aapke brand ko sahi logon tak pahunchayein. Educational niche mein trusted voice hoon.</p>
+      <div class="collab-tags">
+        <span class="tag">Sponsored Videos</span>
+        <span class="tag">Product Review</span>
+        <span class="tag">Instagram Shoutout</span>
+        <span class="tag">YouTube Integration</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="newsletter">
+  <div class="sec-title"><i class="ti ti-mail"></i> Newsletter</div>
+  <div class="newsletter">
+    <h3>Weekly Facts Digest</h3>
+    <p>Har hafte top 5 interesting facts seedha aapki email mein.</p>
+    <div class="nl-form">
+      <input type="email" id="nl-email" placeholder="aapki@email.com"/>
+      <button onclick="nlSubmit()">Subscribe</button>
+    </div>
+    <div class="nl-success" id="nl-success"><i class="ti ti-check"></i> Subscribed! Shukriya.</div>
+  </div>
+</div>
+
+<div class="sec" id="contact">
+  <div class="sec-title"><i class="ti ti-send"></i> Contact / Message</div>
+  <div class="contact-form">
+    <input type="text" id="c-name" placeholder="Aapka naam"/>
+    <input type="email" id="c-email" placeholder="Email address"/>
+    <textarea id="c-msg" placeholder="Aapka message..."></textarea>
+    <button onclick="cSubmit()"><i class="ti ti-send"></i> Message Bhejo</button>
+    <div class="c-success" id="c-success"><i class="ti ti-check"></i> Message mil gaya! Jald reply karenge.</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-brand-youtube"></i> Social Media</div>
+  <div class="social-links">
+    <a class="soc" href="https://www.youtube.com/@real__facts4ever" target="_blank">
+      <div class="soc-ic yt"><i class="ti ti-brand-youtube"></i></div>
+      <div><div class="sname">YouTube</div><div class="shandle">@real__facts4ever</div></div>
+      <i class="ti ti-arrow-right soc-arr"></i>
+    </a>
+    <a class="soc" href="https://www.instagram.com/real__facts4ever" target="_blank">
+      <div class="soc-ic ig"><i class="ti ti-brand-instagram"></i></div>
+      <div><div class="sname">Instagram</div><div class="shandle">@real__facts4ever</div></div>
+      <i class="ti ti-arrow-right soc-arr"></i>
+    </a>
+    <a class="soc" href="https://www.facebook.com/real__facts4ever" target="_blank">
+      <div class="soc-ic fb"><i class="ti ti-brand-facebook"></i></div>
+      <div><div class="sname">Facebook</div><div class="shandle">Real Facts 4 Ever</div></div>
+      <i class="ti ti-arrow-right soc-arr"></i>
+    </a>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-title"><i class="ti ti-user"></i> About Creator</div>
+  <div class="about-row">
+    <div class="av">RF</div>
+    <div>
+      <div class="ab-name">Real Facts 4 Ever</div>
+      <div class="ab-bio">Main ek educational content creator hoon jo interesting facts aur knowledge-based videos banata hoon. Mera goal hai ki logo ko entertaining tarike se kuch naya sikhaya jaye — science, history, geography aur technology ke baare mein. YouTube, Instagram aur Facebook pe milte hain!</div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 RealFacts4Ever · Sab haq surakshit hain</footer>
+
+<script>
+const facts=[
+  {t:"Octopus ke teen dil hote hain — do gill ke liye aur ek poore body ke liye blood pump karta hai.",c:"Science"},
+  {t:"Shahad kabhi kharab nahi hota — 3000 saal purani Egyptian tombs mein bhi khaane layak mila hai.",c:"History"},
+  {t:"Ek insaan apni poori zindagi mein itna chalte hai jo duniya ke 5 chakkar lagane ke barabar hai.",c:"Biology"},
+  {t:"Bananas thodi si radiation emit karte hain kyunki unme naturally potassium-40 hota hai.",c:"Science"},
+  {t:"Cleopatra ka daur pyramids se zyada iPhone ke invention ke kareeb tha.",c:"History"},
+  {t:"Ek din mein aapka dil lagbhag 100,000 baar dhakta hai.",c:"Biology"},
+];
+let fi=0;
+function nextFact(){fi=(fi+1)%facts.length;document.getElementById('fact-text').textContent=facts[fi].t;document.getElementById('fact-cat').textContent='Category: '+facts[fi].c;}
+
+const qs=[
+  {q:"Insaan ke sharir mein kitni haddiyan hoti hain?",opts:["206","208","198","212"],ans:0},
+  {q:"Surya se Dharti kitni door hai (approx)?",opts:["15 crore km","10 crore km","20 crore km","5 crore km"],ans:0},
+  {q:"Paani ka chemical formula kya hai?",opts:["H2O","CO2","O2","H2O2"],ans:0},
+  {q:"Sabse bada ocean kaun sa hai?",opts:["Pacific","Atlantic","Indian","Arctic"],ans:0},
+  {q:"Insaan ke kitne rang ki blood cells hoti hain?",opts:["2","3","4","1"],ans:0},
+];
+let qi=0,score=0,total=0,answered=false;
+function renderQuiz(){
+  answered=false;
+  const q=qs[qi%qs.length];
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-result').textContent='';
+  const opts=document.getElementById('quiz-opts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='qopt';b.textContent=o;
+    b.onclick=()=>checkAns(i,q.ans);
+    opts.appendChild(b);
+  });
+  document.getElementById('quiz-score').textContent='Score: '+score+' / '+total;
+}
+function checkAns(i,correct){
+  if(answered)return;answered=true;total++;
+  const btns=document.querySelectorAll('.qopt');
+  btns[correct].classList.add('correct');
+  if(i===correct){score++;document.getElementById('quiz-result').textContent='✅ Sahi jawab! Excellent!';}
+  else{btns[i].classList.add('wrong');document.getElementById('quiz-result').textContent='❌ Galat! Sahi jawab highlight hua hai.';}
+  document.getElementById('quiz-score').textContent='Score: '+score+' / '+total;
+  setTimeout(()=>{qi++;renderQuiz();},2000);
+}
+renderQuiz();
+
+function nlSubmit(){
+  if(!document.getElementById('nl-email').value)return;
+  document.getElementById('nl-success').style.display='block';
+  document.getElementById('nl-email').value='';
+}
+function cSubmit(){
+  if(!document.getElementById('c-name').value||!document.getElementById('c-email').value||!document.getElementById('c-msg').value)return;
+  document.getElementById('c-success').style.display='block';
+  document.getElementById('c-name').value='';document.getElementById('c-email').value='';document.getElementById('c-msg').value='';
+}
+</script>
+</body>
+</html>
